@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attack on Art by Beenish Bukhari</title>
+<meta name="claude:search" content="One-page portfolio site for Attack on Art, the studio name of painter Beenish Bukhari from Multan, Pakistan. Visitors scroll through twelve paintings grouped by year, open each in a viewing room, read about her practice and commissions, and reach her on Instagram. Dark charcoal design with ivory serif type, gold and turquoise accents, and palette-knife reveal animations.">
+<meta name="description" content="Attack on Art. Paintings by Beenish Bukhari, a contemporary visual artist in Multan, Pakistan. Acrylic, texture and gold on canvas. Original works and commissions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<style>
+/* Break the surface: charcoal ground, ivory paint, one gold thread, turquoise for action. */
+:root{--ground:#121316;--soot:#1b1d22;--ash:#2a2d33;--ivory:#efe7d6;--bone:#b4ac9c;--gold:#c9a24c;--turq:#3fc0b2;
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+--pad:22px;--thread:9px;--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ivory);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;
+background-image:repeating-linear-gradient(0deg,rgba(239,231,214,.016) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(239,231,214,.016) 0 1px,transparent 1px 3px)}
+img{display:block;max-width:100%;height:auto}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--turq);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + var(--thread));overflow-x:clip}
+.h2{font:300 clamp(2.5rem,11.5vw,6.4rem)/.96 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.h2 i{font-weight:300}
+.lede{color:var(--bone);max-width:34em}
+.act{display:inline-flex;align-items:center;gap:.7em;min-height:52px;padding:.7em 1.4em;border:1px solid var(--turq);border-radius:999px;color:var(--turq);text-decoration:none;font-weight:500;transition:background .35s,color .35s}
+.act:hover{background:var(--turq);color:var(--ground)}.act svg{width:18px;height:18px;flex:none}
+html.js .rise{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+html.js .rise.in{opacity:1;transform:none}
+@media (min-width:900px){:root{--pad:56px;--thread:0px}body{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.thread{position:fixed;left:11px;top:0;bottom:0;width:1px;background:rgba(201,162,76,.16);z-index:40;pointer-events:none}
+.thread i{position:absolute;inset:0;background:var(--gold);transform-origin:top;transform:scaleY(0)}
+.thread b{position:absolute;left:-2.5px;top:0;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 2px rgba(201,162,76,.5)}
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:10px var(--pad) 10px calc(var(--pad) + var(--thread));background:linear-gradient(rgba(18,19,22,.92),rgba(18,19,22,0));pointer-events:none}
+.bar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:italic 400 1.05rem/1 var(--serif);min-height:44px}
+.brand img{width:30px;height:auto}
+.bar-r{display:flex;align-items:center;gap:18px}
+.where{font-size:.8rem;color:var(--bone);display:none}
+.menu-btn{min-height:44px;min-width:44px;display:flex;align-items:center;gap:10px;font-size:.95rem;font-weight:500}
+.menu-btn span{display:block;width:22px;height:8px;border-top:1px solid var(--ivory);border-bottom:1px solid var(--ivory);transition:transform .4s var(--ease),height .4s var(--ease)}
+[aria-expanded="true"]>span{height:0;transform:rotate(45deg)}
+.menu{position:fixed;inset:0;z-index:45;background:var(--ground);padding:96px var(--pad) 32px calc(var(--pad) + var(--thread));display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(0 0,0 0,0 50%,0 100%,0 100%);visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s;overflow:auto}
+.menu.open{clip-path:polygon(0 0,104% 0,135% 50%,108% 100%,0 100%);visibility:visible;transition:clip-path .8s var(--ease)}
+.menu a.big{display:block;font:300 clamp(2.6rem,13vw,6rem)/1.08 var(--serif);letter-spacing:-.02em;text-decoration:none;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s var(--ease),color .3s}
+.menu.open a.big{opacity:1;transform:none;transition-delay:calc(.25s + var(--i)*.06s)}
+.menu a.big:hover{font-style:italic;color:var(--gold)}
+.menu-foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--bone);font-size:.95rem;margin-top:32px}
+@media (min-width:900px){.thread{left:26px}.where{display:block}}
+</style>
+<div class="thread" aria-hidden="true"><i id="threadFill"></i><b id="threadDot"></b></div>
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Attack on Art, back to top"><img src="img/mark-sm.png" alt="" width="124" height="160"><span>Attack on Art</span></a>
+  <div class="bar-r"><span class="where" id="where" aria-hidden="true"></span>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menu</button></div>
+</header>
+<nav class="menu" id="menu" aria-label="Site">
+  <div>
+    <a class="big" style="--i:0" href="#works">Works</a>
+    <a class="big" style="--i:1" href="#practice">Practice</a>
+    <a class="big" style="--i:2" href="#artist">Artist</a>
+    <a class="big" style="--i:3" href="#commissions">Commissions</a>
+    <a class="big" style="--i:4" href="#contact">Contact</a>
+  </div>
+  <div class="menu-foot"><span>Beenish Bukhari, Multan, Pakistan</span><a href="https://www.instagram.com/_attack_on_art" target="_blank" rel="noopener">Instagram @_attack_on_art</a></div>
+</nav>
+
+<main>
+<style>
+.hero{min-height:100svh;padding-top:64px;padding-bottom:18px;display:flex;flex-direction:column}
+.frame{position:relative;flex:1;min-height:62svh;overflow:hidden;background:var(--soot)}
+.frame img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:50% 46%;will-change:transform}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(transparent,rgba(18,19,22,.55) 45%,rgba(18,19,22,.94));pointer-events:none}
+.hero-title{position:relative;z-index:3;margin-top:-28vw;padding:0 10px;font:400 30vw/.8 var(--serif);letter-spacing:-.045em;pointer-events:none}
+.fit{display:block;overflow:hidden;padding:.06em 0 .12em}
+.fit .w{display:inline-block;white-space:nowrap}
+.fit:nth-child(3){text-align:right;font-style:italic;font-weight:300;margin-top:-.14em}
+html.js .fit .w{transform:translateY(115%) rotate(4deg);transform-origin:0 100%;transition:transform 1.3s var(--ease)}
+html.js .hero.go .fit .w{transform:none}
+html.js .hero.go .fit:nth-child(3) .w{transition-delay:.14s}
+.hero-foot{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.hero-foot p:first-child{font:italic 300 1.3rem/1.3 var(--serif);max-width:17em}
+.hero-foot p:last-child{color:var(--bone);font-size:.95rem}
+.hint{position:absolute;top:14px;right:14px;z-index:2;font-size:.8rem;color:var(--ivory);background:rgba(18,19,22,.55);padding:.35em .8em;border-radius:999px;display:none}
+@media (min-width:900px){
+ .hero{padding-top:84px;padding-bottom:40px;display:block;height:100svh;min-height:640px}
+ .frame{position:absolute;inset:84px var(--pad) 40px 56%;min-height:0}
+ .frame::after{display:none}
+ .hero-title{position:absolute;left:var(--pad);bottom:22%;width:50vw;margin:0;padding:0;font-size:21vw}
+ .hero-foot{position:absolute;left:var(--pad);bottom:40px;width:36%}
+ .hero-foot p:first-child{font-size:1.55rem}
+ .hint{display:block}
+}
+</style>
+<section class="hero" id="top" data-name="">
+  <div class="frame" id="frame">
+    <img src="img/gilded-peacock.jpg" width="1206" height="1580" alt="Gilded Peacock: a silver and sapphire peacock against gold leaf, on an easel in the studio" id="heroImg" fetchpriority="high">
+    <canvas id="scrape" aria-hidden="true"></canvas>
+    <span class="hint" aria-hidden="true">Move across the canvas to scrape it back</span>
+  </div>
+  <h1 class="hero-title"><span class="sr">Attack on Art by Beenish Bukhari</span><span class="fit" aria-hidden="true"><span class="w">Attack</span></span><span class="fit" aria-hidden="true"><span class="w">on Art</span></span></h1>
+  <div class="hero-foot">
+    <p>Every canvas is a confrontation with what we feel.</p>
+    <p>Paintings by Beenish Bukhari. Multan, Pakistan.</p>
+  </div>
+</section>
+
+<style>
+.say{padding-top:22vh;padding-bottom:20vh}
+.say p{font:300 clamp(2rem,8.6vw,4.6rem)/1.12 var(--serif);letter-spacing:-.02em;max-width:17em}
+.say .wd{opacity:.14;transition:opacity .5s}
+.say .wd.lit{opacity:1}
+html:not(.js) .say .wd{opacity:1}
+</style>
+<section class="say" data-name="">
+  <p id="say">Each canvas holds emotions and memories that stay hidden. Colour gives life to what words leave unsaid.</p>
+</section>
+
+<style>
+.works{padding-bottom:10vh}
+.works-head{display:flex;flex-direction:column;gap:22px;margin-bottom:6vh}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--pad)*-1) 0 0;padding:4px var(--pad) 4px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 1.1em;border:1px solid var(--ash);border-radius:999px;font-size:.95rem;color:var(--bone);transition:border-color .3s,color .3s,background .3s}
+.chip[aria-pressed="true"]{border-color:var(--ivory);color:var(--ground);background:var(--ivory)}
+.year{display:flex;align-items:baseline;gap:14px;margin:9vh 0 5vh;white-space:nowrap}
+.year span{font:300 34vw/.8 var(--serif);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--gold);will-change:transform}
+.year small{font-size:.95rem;color:var(--bone)}
+.grid{display:grid;gap:11vh 0}
+.work{width:88%}
+.work:nth-child(3n+2){width:74%;justify-self:end}
+.work:nth-child(3n){width:100%}
+.work a{display:block;text-decoration:none}
+.wipe{display:block;overflow:hidden;background:var(--soot)}
+.wipe img{width:100%}
+html.js .wipe{clip-path:polygon(0 0,0 0,0 12%,0 25%,0 37%,0 50%,0 62%,0 75%,0 88%,0 100%,0 100%);transition:clip-path 1.35s var(--ease)}
+html.js .wipe img{transform:scale(1.2);transition:transform 1.9s var(--ease)}
+html.js .in .wipe{clip-path:polygon(0 0,104% 0,131% 12%,112% 25%,142% 37%,108% 50%,136% 62%,118% 75%,129% 88%,102% 100%,0 100%)}
+html.js .in .wipe img{transform:none}
+.work h3{font:italic 300 clamp(1.9rem,8vw,3.2rem)/1.02 var(--serif);letter-spacing:-.02em;margin-top:16px}
+.work p{color:var(--bone);font-size:.95rem;margin-top:6px}
+.work a:hover h3{color:var(--gold)}
+.work[hidden],.yr[hidden]{display:none}
+@media (min-width:900px){
+ .works-head{flex-direction:row;justify-content:space-between;align-items:flex-end}
+ .chips{margin:0;padding:4px 2px}
+ .year span{font-size:22vw}
+ .grid{grid-template-columns:repeat(12,1fr);gap:16vh 0;align-items:start}
+ .work,.work:nth-child(3n+2),.work:nth-child(3n){width:auto}
+ .work:nth-child(3n+1){grid-column:1/6}
+ .work:nth-child(3n+2){grid-column:8/13;margin-top:22vh;justify-self:stretch}
+ .work:nth-child(3n){grid-column:4/9}
+ .work.wide{grid-column:2/10}
+ .wipe img{transition:transform 1.9s var(--ease)}
+ .work a:hover .wipe img{transform:scale(1.04)}
+}
+</style>
+<section class="works" id="works" data-name="Works">
+  <div class="works-head">
+    <h2 class="h2 rise">The works</h2>
+    <div class="chips" role="group" aria-label="Filter works by medium" data-hscroll>
+      <button class="chip" aria-pressed="true" data-f="all">All 12</button>
+      <button class="chip" aria-pressed="false" data-f="texture">Texture art</button>
+      <button class="chip" aria-pressed="false" data-f="mixed">Mixed media</button>
+      <button class="chip" aria-pressed="false" data-f="acrylic">Acrylic on canvas</button>
+    </div>
+  </div>
+  <div class="yr">
+    <div class="year"><span aria-hidden="true">2026</span><h3 class="sr">2026</h3><small>3 works</small></div>
+    <div class="grid">
+      <article class="work" data-cat="texture" data-slug="the-reconciliation"><a href="#the-reconciliation" aria-label="Open The Reconciliation, 2026"><span class="wipe"><img loading="lazy" src="img/the-reconciliation.jpg" width="702" height="854" alt="The Reconciliation: two faces turned toward each other on a dark red and gold ground"></span><h3>The Reconciliation</h3><p>Texture art, acrylic on canvas</p></a></article>
+      <article class="work" data-cat="texture" data-slug="fractured-light"><a href="#fractured-light" aria-label="Open Fractured Light, 2026"><span class="wipe"><img loading="lazy" src="img/fractured-light.jpg" width="1000" height="1220" alt="Fractured Light: a face seen through two gazes, with gold across the surface"></span><h3>Fractured Light</h3><p>Texture art, acrylic and gold on canvas</p></a></article>
+      <article class="work wide" data-cat="acrylic" data-slug="valley-of-the-deer"><a href="#valley-of-the-deer" aria-label="Open Valley of the Deer, 2026"><span class="wipe"><img loading="lazy" src="img/valley-of-the-deer.jpg" width="1032" height="745" alt="Valley of the Deer: a deer on a path among autumn trees, mountains and a lake behind"></span><h3>Valley of the Deer</h3><p>Acrylic on canvas</p></a></article>
+    </div>
+  </div>
+  <div class="yr">
+    <div class="year"><span aria-hidden="true">2025</span><h3 class="sr">2025</h3><small>5 works</small></div>
+    <div class="grid">
+      <article class="work" data-cat="acrylic" data-slug="gilded-peacock"><a href="#gilded-peacock" aria-label="Open Gilded Peacock, 2025"><span class="wipe"><img loading="lazy" src="img/gilded-peacock.jpg" width="1206" height="1580" alt="Gilded Peacock: a silver and sapphire peacock against gold leaf, on an easel"></span><h3>Gilded Peacock</h3><p>Acrylic and gold leaf on canvas</p></a></article>
+      <article class="work" data-cat="texture" data-slug="rise-of-the-swan"><a href="#rise-of-the-swan" aria-label="Open Rise of the Swan, 2025"><span class="wipe"><img loading="lazy" src="img/rise-of-the-swan.jpg" width="1206" height="1721" alt="Rise of the Swan: a sculpted white swan with wings fading into gold, on an easel"></span><h3>Rise of the Swan</h3><p>Texture art, acrylic and gold on canvas</p></a></article>
+      <article class="work" data-cat="texture" data-slug="untamed"><a href="#untamed" aria-label="Open Untamed, 2025"><span class="wipe"><img loading="lazy" src="img/untamed.jpg" width="1206" height="1840" alt="Untamed: a white horse in thick paint on a charcoal ground"></span><h3>Untamed</h3><p>Texture art, acrylic on canvas</p></a></article>
+      <article class="work" data-cat="mixed" data-slug="two-doves"><a href="#two-doves" aria-label="Open Two Doves, 2025"><span class="wipe"><img loading="lazy" src="img/two-doves.jpg" width="1206" height="1490" alt="Two Doves: two doves in flight with gold over blue, on an easel"></span><h3>Two Doves</h3><p>Mixed media, acrylic and gold on canvas</p></a></article>
+      <article class="work" data-cat="texture" data-slug="golden-bloom"><a href="#golden-bloom" aria-label="Open Golden Bloom, 2025"><span class="wipe"><img loading="lazy" src="img/golden-bloom.jpg" width="1206" height="1512" alt="Golden Bloom: raised golden blossoms on a cracked charcoal ground, on an easel"></span><h3>Golden Bloom</h3><p>Texture art, acrylic and gold on canvas</p></a></article>
+    </div>
+  </div>
+  <div class="yr">
+    <div class="year"><span aria-hidden="true">2024</span><h3 class="sr">2024</h3><small>4 works</small></div>
+    <div class="grid">
+      <article class="work" data-cat="acrylic" data-slug="still-waters-at-dusk"><a href="#still-waters-at-dusk" aria-label="Open Still Waters at Dusk, 2024"><span class="wipe"><img loading="lazy" src="img/still-waters-at-dusk.jpg" width="1206" height="1654" alt="Still Waters at Dusk: an empty boat by a jetty at dusk, on an easel"></span><h3>Still Waters at Dusk</h3><p>Acrylic on canvas</p></a></article>
+      <article class="work" data-cat="acrylic" data-slug="autumn-refuge"><a href="#autumn-refuge" aria-label="Open Autumn Refuge, 2024"><span class="wipe"><img loading="lazy" src="img/autumn-refuge.jpg" width="1206" height="1667" alt="Autumn Refuge: swans on an amber pond under autumn trees, on an easel"></span><h3>Autumn Refuge</h3><p>Acrylic on canvas</p></a></article>
+      <article class="work" data-cat="acrylic" data-slug="first-light"><a href="#first-light" aria-label="Open First Light, 2024"><span class="wipe"><img loading="lazy" src="img/first-light.jpg" width="1206" height="1867" alt="First Light: sunrise through trees over a stream, on an easel"></span><h3>First Light</h3><p>Acrylic on canvas</p></a></article>
+      <article class="work" data-cat="acrylic" data-slug="hidden-falls"><a href="#hidden-falls" aria-label="Open Hidden Falls, 2024"><span class="wipe"><img loading="lazy" src="img/hidden-falls.jpg" width="1206" height="1478" alt="Hidden Falls: a small waterfall in a green and gold woodland, on an easel"></span><h3>Hidden Falls</h3><p>Acrylic on canvas</p></a></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.practice{padding-top:14vh;padding-bottom:14vh;background:var(--soot)}
+.practice .h2{max-width:11em}
+.p-photo{margin:7vh 0;width:82%}
+.steps{display:grid;gap:5vh;margin-top:6vh}
+.steps h3{font:300 clamp(2.2rem,10vw,4.6rem)/1 var(--serif);letter-spacing:-.02em}
+.steps li:nth-child(2) h3{font-style:italic}
+.steps li:nth-child(3) h3{color:var(--gold)}
+.steps p{color:var(--bone);max-width:26em;margin-top:10px}
+.done{font:italic 300 1.5rem/1.3 var(--serif);max-width:18em;margin-top:8vh}
+.dabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:9vh;max-width:560px}
+.dab i{display:block;aspect-ratio:1;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;background:var(--c);box-shadow:inset -8px -10px 18px rgba(0,0,0,.28),inset 6px 8px 14px rgba(255,255,255,.14);transform:rotate(var(--r))}
+.dab span{display:block;font-size:.85rem;color:var(--bone);margin-top:10px}
+.facts{margin-top:7vh;display:grid;gap:14px;max-width:30em}
+.facts div{display:grid;grid-template-columns:6.5em 1fr;gap:12px;border-top:1px solid var(--ash);padding-top:14px}
+.facts dt{color:var(--bone);font-size:.95rem}
+@media (min-width:900px){
+ .practice{display:grid;grid-template-columns:5fr 6fr;column-gap:8vw;padding-top:20vh;padding-bottom:20vh}
+ .practice .h2{grid-column:1/-1;margin-bottom:10vh}
+ .p-photo{margin:0;width:100%;position:sticky;top:110px;align-self:start}
+ .steps{margin-top:0;gap:9vh}
+}
+</style>
+<section class="practice" id="practice" data-name="Practice">
+  <h2 class="h2 rise">A practice built on feeling, texture and time.</h2>
+  <figure class="p-photo"><span class="wipe"><img loading="lazy" src="img/artist-at-easel.jpg" width="1206" height="1722" alt="Beenish Bukhari painting at her easel, palette in hand"></span></figure>
+  <div>
+    <ol class="steps">
+      <li class="rise"><h3>Laid on.</h3><p>Acrylic goes onto the canvas by hand, layer over layer. The work is slow on purpose.</p></li>
+      <li class="rise"><h3>Broken back.</h3><p>The surface is cut and scraped until the texture underneath starts to show.</p></li>
+      <li class="rise"><h3>Drawn through with gold.</h3><p>Gold comes last. It is pulled through the paint, never laid flat on top.</p></li>
+    </ol>
+    <p class="done rise">A piece is finished when it holds the feeling it began with.</p>
+    <div class="dabs rise" role="img" aria-label="Her palette: ivory, charcoal, turquoise and gold">
+      <div class="dab" style="--c:#efe7d6;--r:-8deg"><i></i><span>Ivory</span></div>
+      <div class="dab" style="--c:#34363c;--r:14deg"><i></i><span>Charcoal</span></div>
+      <div class="dab" style="--c:#2fb0a3;--r:-20deg"><i></i><span>Turquoise</span></div>
+      <div class="dab" style="--c:#c9a24c;--r:6deg"><i></i><span>Gold</span></div>
+    </div>
+    <dl class="facts rise">
+      <div><dt>Medium</dt><dd>Acrylic on canvas, layered and finished with gold. Texture art and mixed media.</dd></div>
+      <div><dt>Studio</dt><dd>Multan, Pakistan</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.artist{padding-top:16vh;padding-bottom:8vh}
+.a-photo{width:78%;margin-left:auto;margin-bottom:-12vw;position:relative}
+.artist .h2{position:relative;z-index:2;mix-blend-mode:difference;font-size:clamp(3.4rem,19vw,11rem);line-height:.84}
+.artist .h2 i{display:block;text-align:right}
+.a-body{margin-top:6vh;display:grid;gap:22px}
+.a-body p:first-child{font:300 1.45rem/1.35 var(--serif)}
+.a-list{margin-top:4vh;display:grid;gap:0}
+.a-list li{border-top:1px solid var(--ash);padding:16px 0}
+.a-list li:last-child{border-bottom:1px solid var(--ash)}
+.run{margin:12vh calc(var(--pad)*-1) 0 calc((var(--pad) + var(--thread))*-1);overflow:hidden;white-space:nowrap;border-block:1px solid var(--ash);padding:18px 0}
+.run-in{display:inline-flex;animation:run 38s linear infinite}
+.run:hover .run-in{animation-play-state:paused}
+.run span{font:italic 300 clamp(1.8rem,7vw,3.4rem)/1.1 var(--serif);padding:0 .7em}
+.run span:nth-child(even){font-style:normal;color:var(--bone)}
+.run-cap{color:var(--bone);font-size:.95rem;margin-top:12px}
+@keyframes run{to{transform:translateX(-50%)}}
+@media (min-width:900px){
+ .artist{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:22vh}
+ .a-photo{grid-column:7/12;grid-row:1/3;width:100%;margin:0}
+ .artist .h2{grid-column:1/9;grid-row:1;align-self:end;font-size:13.5vw}
+ .a-body{grid-column:1/6;grid-row:2;margin-top:5vh}
+ .a-list{grid-column:1/6}
+ .run,.run-cap{grid-column:1/-1}
+}
+</style>
+<section class="artist" id="artist" data-name="Artist">
+  <figure class="a-photo"><span class="wipe"><img loading="lazy" src="img/artist-studio-portrait.jpg" width="1206" height="1580" alt="Beenish Bukhari in her studio beside a canvas, brush in hand"></span></figure>
+  <h2 class="h2 rise">Beenish <i>Bukhari</i></h2>
+  <div class="a-body">
+    <p class="rise">A contemporary visual artist in Multan, Pakistan. She paints as Attack on Art.</p>
+    <p class="lede rise">Her work is abstract and semi-abstract, mostly acrylic. It looks at human emotion, identity, the weight of what society expects, and what goes on inside a mind. Form, colour and texture do the talking.</p>
+  </div>
+  <ul class="a-list rise">
+    <li>Invited artist at the Honor exhibition, Lahore</li>
+    <li>Original works acquired by private collectors</li>
+    <li>Commissions painted for private collectors</li>
+  </ul>
+  <div class="run" aria-hidden="true" data-hscroll><div class="run-in"><span>The Woman I Could Be</span><span>Let Me Exist</span><span>Woven Into Her</span><span>The Man He Pretends to Be</span><span>The Woman I Could Be</span><span>Let Me Exist</span><span>Woven Into Her</span><span>The Man He Pretends to Be</span></div></div>
+  <p class="run-cap">Selected works: The Woman I Could Be, Let Me Exist, Woven Into Her, The Man He Pretends to Be.</p>
+</section>
+
+<style>
+.com{padding-top:16vh;padding-bottom:14vh}
+.com .h2 i{color:inherit}
+.com-top{display:grid;gap:5vh}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:4vh}
+.kinds li{border:1px solid var(--ash);border-radius:999px;padding:.45em 1em;font-size:.95rem;color:var(--bone)}
+.how{margin-top:9vh;display:grid;gap:0;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;gap:8px;border-top:1px solid var(--ash);padding:22px 0}
+.how li::before{content:counter(s);font:300 2.6rem/.9 var(--serif);color:var(--gold)}
+.how h3{font:400 1.25rem/1.25 var(--serif)}
+.how p{color:var(--bone);margin-top:4px}
+.com-end{margin-top:6vh;display:grid;gap:26px;justify-items:start}
+.com-end p{max-width:26em}
+.c-photo{width:70%;margin:8vh 0 0 auto}
+@media (min-width:900px){
+ .com{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:22vh;padding-bottom:20vh}
+ .com-top{grid-column:1/9}
+ .how{grid-column:1/7;grid-row:2}
+ .com-end{grid-column:1/7;grid-row:3}
+ .c-photo{grid-column:8/13;grid-row:2/4;width:100%;margin:9vh 0 0;align-self:start}
+}
+</style>
+<section class="com" id="commissions" data-name="Commissions">
+  <div class="com-top">
+    <h2 class="h2 rise">A painting made for <i>your</i> story.</h2>
+    <div class="rise"><p class="lede">Commissions are painted to order, by hand, in the Multan studio.</p>
+      <ul class="kinds"><li>Portraits and figures</li><li>Abstract and semi-abstract</li><li>Textured mixed media</li><li>Gifts and milestones</li></ul></div>
+  </div>
+  <ol class="how">
+    <li class="rise"><div><h3>Share your idea</h3><p>Message Beenish on Instagram with your story, reference photos or the space it is for.</p></div></li>
+    <li class="rise"><div><h3>Agree the details</h3><p>Size, medium, colour palette and texture are settled together.</p></div></li>
+    <li class="rise"><div><h3>Painted by hand</h3><p>She paints the piece in her studio and shares progress along the way.</p></div></li>
+    <li class="rise"><div><h3>Packed and delivered</h3><p>The finished original is packed and sent to you.</p></div></li>
+  </ol>
+  <div class="com-end rise">
+    <p>Every work is an original. Nothing is printed or reproduced.</p>
+    <a class="act" href="https://www.instagram.com/_attack_on_art" target="_blank" rel="noopener">Start a commission on Instagram <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
+  </div>
+  <figure class="c-photo"><span class="wipe"><img loading="lazy" src="img/two-doves.jpg" width="1206" height="1490" alt="Two Doves: two doves in flight with gold over blue, on an easel"></span></figure>
+</section>
+
+<style>
+.end{padding-top:14vh;padding-bottom:28px;background:var(--soot);min-height:92svh;display:flex;flex-direction:column;justify-content:space-between}
+.end .lede{margin-bottom:5vh}
+.handle{display:block;text-decoration:none;font:italic 300 13vw/1 var(--serif);letter-spacing:-.03em;overflow:hidden;padding:.08em 0 .16em;transition:color .35s}
+.handle .w{display:inline-block;white-space:nowrap}
+.handle:hover{color:var(--turq)}
+.end-act{margin-top:5vh}
+.end-mark{width:38%;max-width:260px;margin:9vh 0 5vh auto}
+.foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--bone);font-size:.85rem;border-top:1px solid var(--ash);padding-top:18px}
+@media (min-width:900px){.end{padding-top:20vh}.end-mark{position:absolute;right:var(--pad);top:14vh;margin:0;width:16vw}}
+</style>
+<section class="end" id="contact" data-name="Contact">
+  <div>
+    <p class="lede rise">To ask about a painting or begin a commission, message her on Instagram. She replies from her studio in Multan.</p>
+    <a class="handle" id="handle" href="https://www.instagram.com/_attack_on_art" target="_blank" rel="noopener" aria-label="Message @_attack_on_art on Instagram"><span class="w">@_attack_on_art</span></a>
+    <div class="end-act rise"><a class="act" href="https://www.instagram.com/_attack_on_art" target="_blank" rel="noopener">Message on Instagram <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a></div>
+  </div>
+  <div>
+    <img class="end-mark" loading="lazy" src="img/mark.png" width="495" height="640" alt="Attack on Art mark: a painted face with gold petals and a turquoise stroke">
+    <footer class="foot"><span>© 2026 Beenish Bukhari. All artworks protected.</span><span>Multan, Pakistan</span></footer>
+  </div>
+</section>
+</main>
+
+<style>
+.room{position:fixed;inset:0;z-index:60;background:var(--ground);overflow:auto;visibility:hidden;clip-path:polygon(0 0,0 0,0 50%,0 100%,0 100%);transition:clip-path .75s var(--ease),visibility 0s .75s}
+.room.open{visibility:visible;clip-path:polygon(0 0,104% 0,135% 50%,108% 100%,0 100%);transition:clip-path .75s var(--ease)}
+.room-in{min-height:100%;display:flex;flex-direction:column;padding:70px var(--pad) 28px}
+.room-pic{background:var(--soot);display:flex;justify-content:center}
+.room-pic img{max-height:68svh;width:auto;max-width:100%}
+.room h2{font:italic 300 clamp(2.4rem,11vw,5rem)/1 var(--serif);letter-spacing:-.02em;margin-top:22px}
+.room-desc{font:300 1.3rem/1.4 var(--serif);margin-top:14px;max-width:24em}
+.spec{margin-top:22px;display:grid}
+.spec div{display:grid;grid-template-columns:7em 1fr;gap:12px;border-top:1px solid var(--ash);padding:11px 0;font-size:.95rem}
+.spec dt{color:var(--bone)}
+.room .act{margin-top:22px}
+.room-x{position:fixed;top:10px;right:var(--pad);z-index:2;min-height:44px;min-width:44px;font-weight:500;background:rgba(18,19,22,.7);padding:0 .9em;border-radius:999px}
+.room-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;border-top:1px solid var(--ash);padding-top:12px}
+.room-nav button{min-height:48px;text-align:left;font-size:.95rem;color:var(--bone)}
+.room-nav button:last-child{text-align:right}
+.room-nav b{display:block;font:italic 400 1.15rem/1.2 var(--serif);color:var(--ivory)}
+.room-count{position:fixed;top:20px;left:var(--pad);font-size:.9rem;color:var(--bone)}
+@media (min-width:900px){
+ .room-in{display:grid;grid-template-columns:1.15fr 1fr;column-gap:6vw;align-items:center;padding:84px var(--pad) 40px}
+ .room-pic{grid-row:1/3;align-self:stretch;align-items:center}
+ .room-pic img{max-height:calc(100svh - 124px)}
+ .room h2{margin-top:0}
+ .room-nav{grid-column:2;align-self:end}
+}
+</style>
+<div class="room" id="room" role="dialog" aria-modal="true" aria-labelledby="roomTitle" aria-hidden="true">
+  <button class="room-x" id="roomX">Close</button>
+  <span class="room-count" id="roomCount"></span>
+  <div class="room-in">
+    <div class="room-pic"><img id="roomImg" alt=""></div>
+    <div>
+      <h2 id="roomTitle"></h2>
+      <p class="room-desc" id="roomDesc"></p>
+      <dl class="spec">
+        <div><dt>Year</dt><dd id="roomYear"></dd></div>
+        <div><dt>Medium</dt><dd id="roomMed"></dd></div>
+        <div><dt>Dimensions</dt><dd>On request</dd></div>
+        <div><dt>Status</dt><dd>Available</dd></div>
+      </dl>
+      <a class="act" href="https://www.instagram.com/_attack_on_art" target="_blank" rel="noopener">Ask about this piece on Instagram <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
+    </div>
+    <div class="room-nav"><button id="roomPrev">Previous<b></b></button><button id="roomNext">Next<b></b></button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var WORKS=[{"slug": "the-reconciliation", "title": "The Reconciliation", "year": 2026, "medium": "Texture art, acrylic on canvas", "w": 702, "h": 854, "desc": "Two faces on a dark ground of red and gold. A conversation that never quite happens.", "alt": "The Reconciliation: two faces turned toward each other on a dark red and gold ground"}, {"slug": "fractured-light", "title": "Fractured Light", "year": 2026, "medium": "Texture art, acrylic and gold on canvas", "w": 1000, "h": 1220, "desc": "One face, two gazes. Light splits across the features while gold runs through the surface.", "alt": "Fractured Light: a face seen through two gazes, with gold across the surface"}, {"slug": "valley-of-the-deer", "title": "Valley of the Deer", "year": 2026, "medium": "Acrylic on canvas", "w": 1032, "h": 745, "desc": "A deer pauses on a path among autumn trees, with mountains and a still lake behind. The moment before the weather turns.", "alt": "Valley of the Deer: a deer on a path among autumn trees, mountains and a lake behind"}, {"slug": "gilded-peacock", "title": "Gilded Peacock", "year": 2025, "medium": "Acrylic and gold leaf on canvas", "w": 1206, "h": 1580, "desc": "A peacock in silver and sapphire stands against a storm of gold leaf. Pride and fragility in one body.", "alt": "Gilded Peacock: a silver and sapphire peacock against gold leaf, on an easel"}, {"slug": "rise-of-the-swan", "title": "Rise of the Swan", "year": 2025, "medium": "Texture art, acrylic and gold on canvas", "w": 1206, "h": 1721, "desc": "Sculpted texture lifts the swan off the canvas while its wings dissolve into gold. A study of transformation.", "alt": "Rise of the Swan: a sculpted white swan with wings fading into gold, on an easel"}, {"slug": "untamed", "title": "Untamed", "year": 2025, "medium": "Texture art, acrylic on canvas", "w": 1206, "h": 1840, "desc": "A white horse rises out of palette-knife rain in charcoal and ash. Raw, restless power that will not be held.", "alt": "Untamed: a white horse in thick paint on a charcoal ground"}, {"slug": "two-doves", "title": "Two Doves", "year": 2025, "medium": "Mixed media, acrylic and gold on canvas", "w": 1206, "h": 1490, "desc": "Two doves in flight, touched with gold, over restless blue. Freedom, longing and the courage to leave.", "alt": "Two Doves: two doves in flight with gold over blue, on an easel"}, {"slug": "golden-bloom", "title": "Golden Bloom", "year": 2025, "medium": "Texture art, acrylic and gold on canvas", "w": 1206, "h": 1512, "desc": "Raised golden blossoms on cracked charcoal. Gentleness that grows out of hardship.", "alt": "Golden Bloom: raised golden blossoms on a cracked charcoal ground, on an easel"}, {"slug": "still-waters-at-dusk", "title": "Still Waters at Dusk", "year": 2024, "medium": "Acrylic on canvas", "w": 1206, "h": 1654, "desc": "An empty boat rests by a quiet jetty as evening light fades behind bare trees. Stillness, and waiting.", "alt": "Still Waters at Dusk: an empty boat by a jetty at dusk, on an easel"}, {"slug": "autumn-refuge", "title": "Autumn Refuge", "year": 2024, "medium": "Acrylic on canvas", "w": 1206, "h": 1667, "desc": "Swans drift across a pond lit like amber under autumn leaves. A sheltered place in a changing season.", "alt": "Autumn Refuge: swans on an amber pond under autumn trees, on an easel"}, {"slug": "first-light", "title": "First Light", "year": 2024, "medium": "Acrylic on canvas", "w": 1206, "h": 1867, "desc": "Sunrise breaks through old trees and spills over a fast stream. The start of a new day.", "alt": "First Light: sunrise through trees over a stream, on an easel"}, {"slug": "hidden-falls", "title": "Hidden Falls", "year": 2024, "medium": "Acrylic on canvas", "w": 1206, "h": 1478, "desc": "A waterfall tucked inside a woodland that glows green and gold.", "alt": "Hidden Falls: a small waterfall in a green and gold woodland, on an easel"}];
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+
+/* fit giant words to their box */
+function fit(box){var w=$('.w',box);if(!w)return;box.style.fontSize='';var a=box.clientWidth,s=w.scrollWidth;
+  if(s>a)box.style.fontSize=parseFloat(getComputedStyle(box).fontSize)*a/s*.985+'px'}
+function fitAll(){$$('.fit').forEach(fit);fit($('#handle'))}
+fitAll();addEventListener('resize',fitAll);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+
+/* hero: scrape the charcoal ground off the painting */
+var hero=$('.hero'),frame=$('#frame'),cv=$('#scrape'),ctx=cv.getContext&&cv.getContext('2d'),W=0,H=0,dpr=1,covered=false;
+function sizeCv(){dpr=Math.min(devicePixelRatio||1,innerWidth<900?1:1.5);var r=frame.getBoundingClientRect();W=cv.width=Math.round(r.width*dpr);H=cv.height=Math.round(r.height*dpr)}
+function cover(){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle='#121316';ctx.fillRect(0,0,W,H);
+  for(var i=0;i<260;i++){ctx.fillStyle='rgba(239,231,214,'+(rnd()*.04)+')';ctx.fillRect(rnd()*W,rnd()*H,(1+rnd()*2)*dpr,(30+rnd()*240)*dpr)}covered=true}
+function blade(n){var b=[];for(var i=0;i<n;i++){var e=Math.min(i,n-1-i)/(n/2);b.push(rnd()<.1?0:Math.min(1,.45+e*1.6+rnd()*.3))}return b}
+function dab(x,y,ang,kw,len,b){ctx.save();ctx.translate(x,y);ctx.rotate(ang);var n=b.length,h=kw/n;
+  ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';
+  for(var i=0;i<n;i++){if(!b[i])continue;ctx.globalAlpha=b[i];ctx.fillRect(-len,-kw/2+i*h,len*2,h+.6)}
+  if(rnd()<.5){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.25+rnd()*.5;ctx.fillStyle='#c9a24c';
+    ctx.fillRect(-len,(rnd()<.5?-1:1)*kw/2-dpr,len*2*(.4+rnd()),dpr*(1+rnd()*1.5))}
+  ctx.restore()}
+function stroke(ax,ay,bx,by,kw,dur,delay){var b=blade(22),ang=Math.atan2(by-ay,bx-ax),t0=null,lp=0,L=Math.hypot(bx-ax,by-ay),step=5*dpr;
+  setTimeout(function(){requestAnimationFrame(function f(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur);var e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    for(var d=lp;d<=e*L;d+=step)dab(ax+(bx-ax)*d/L,ay+(by-ay)*d/L,ang,kw*(.92+rnd()*.12),step,b);lp=e*L;if(p<1)requestAnimationFrame(f)})},delay)}
+function reveal(){if(hero.classList.contains('go'))return;hero.classList.add('go');if(!covered)return;
+  stroke(-.1*W,.24*H,1.1*W,.13*H,.40*H,900,100);
+  stroke(1.1*W,.50*H,-.1*W,.60*H,.38*H,900,520);
+  stroke(-.1*W,.90*H,1.1*W,.80*H,.36*H,900,940);
+  stroke(.56*W,-.1*H,.46*W,1.1*H,.62*W,1000,1500)}
+if(ctx&&!reduce){sizeCv();cover();
+  var hi=$('#heroImg');if(hi.complete)setTimeout(reveal,350);else hi.addEventListener('load',function(){setTimeout(reveal,200)});
+  setTimeout(reveal,2200);
+  var last=null,pb=blade(12);
+  frame.addEventListener('pointermove',function(e){var r=frame.getBoundingClientRect(),x=(e.clientX-r.left)*dpr,y=(e.clientY-r.top)*dpr;
+    if(last){var dx=x-last[0],dy=y-last[1],L=Math.hypot(dx,dy);if(L>2){var a=Math.atan2(dy,dx);for(var d=0;d<=L;d+=4*dpr)dab(last[0]+dx*d/L,last[1]+dy*d/L,a,(e.pointerType==='mouse'?110:80)*dpr,4*dpr,pb)}}last=[x,y]});
+  frame.addEventListener('pointerleave',function(){last=null});frame.addEventListener('pointercancel',function(){last=null});
+  var rw=innerWidth;addEventListener('resize',function(){if(innerWidth!==rw){rw=innerWidth;sizeCv()}});
+}else{hero.classList.add('go')}
+
+/* statement: words light as you scroll */
+var say=$('#say');say.innerHTML=say.textContent.trim().split(/\s+/).map(function(w){return '<span class="wd">'+w+'</span>'}).join(' ');
+var wds=$$('.wd',say);if(reduce)wds.forEach(function(w){w.classList.add('lit')});
+
+/* reveal on view */
+var targets=$$('.rise,.work,.p-photo,.a-photo,.c-photo');
+if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.08});
+  targets.forEach(function(t){io.observe(t)})}else targets.forEach(function(t){t.classList.add('in')});
+
+/* scroll: gold thread, parallax, lit words, chapter name */
+var fill=$('#threadFill'),dot=$('#threadDot'),years=$$('.year span'),secs=$$('section[data-name]'),where=$('#where'),heroImg=$('#heroImg'),tick=false;
+function onScroll(){tick=false;var y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh,p=max>0?Math.min(1,y/max):0;
+  fill.style.transform='scaleY('+p+')';dot.style.top='calc('+(p*100)+'% - 3px)';
+  if(!reduce){if(y<vh)heroImg.style.transform='translateY('+(y*.06)+'px)';
+    years.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom>0&&r.top<vh)s.style.transform='translateX('+((r.top-vh*.5)/vh*-7)+'vw)'});
+    var sr=say.getBoundingClientRect(),sp=(vh*.82-sr.top)/(sr.height+vh*.42),n=Math.floor(sp*wds.length);
+    wds.forEach(function(w,i){w.classList.toggle('lit',i<n)})}
+  var cur='';secs.forEach(function(s){if(s.getBoundingClientRect().top<vh*.5)cur=s.dataset.name});
+  if(where.textContent!==cur)where.textContent=cur}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+/* menu */
+var menu=$('#menu'),mb=$('#menuBtn');
+function setMenu(o){menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+mb.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+$$('a',menu).forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+
+/* filter */
+var chips=$$('.chip');
+chips.forEach(function(c){c.addEventListener('click',function(){var f=c.dataset.f;chips.forEach(function(k){k.setAttribute('aria-pressed',k===c)});
+  $$('.work').forEach(function(w){w.hidden=!(f==='all'||w.dataset.cat===f);if(!w.hidden)w.classList.add('in')});
+  $$('.yr').forEach(function(g){var n=$$('.work:not([hidden])',g).length;g.hidden=!n;$('small',g).textContent=n+(n===1?' work':' works')})})});
+
+/* viewing room */
+var room=$('#room'),cur=-1,lastFocus=null,slugs=WORKS.map(function(w){return w.slug});
+function visible(){var v=$$('.work:not([hidden])').map(function(w){return slugs.indexOf(w.dataset.slug)});return v.length?v:slugs.map(function(_,i){return i})}
+function show(i){var w=WORKS[i];cur=i;var im=$('#roomImg');im.src='img/'+w.slug+'.jpg';im.width=w.w;im.height=w.h;im.alt=w.alt;
+  $('#roomTitle').textContent=w.title;$('#roomDesc').textContent=w.desc;$('#roomYear').textContent=w.year;$('#roomMed').textContent=w.medium;
+  var v=visible(),k=v.indexOf(i);if(k<0){v=slugs.map(function(_,j){return j});k=i}
+  var pv=v[(k-1+v.length)%v.length],nx=v[(k+1)%v.length];
+  $('#roomPrev').dataset.i=pv;$('b',$('#roomPrev')).textContent=WORKS[pv].title;$('#roomNext').dataset.i=nx;$('b',$('#roomNext')).textContent=WORKS[nx].title;
+  $('#roomCount').textContent=(k+1)+' of '+v.length;room.scrollTop=0}
+function openRoom(i,push){if(!room.classList.contains('open')){lastFocus=document.activeElement;room.classList.add('open');room.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(function(){$('#roomX').focus()},60)}
+  show(i);if(push!==false){try{history.replaceState(null,'','#'+WORKS[i].slug)}catch(e){}}}
+function closeRoom(){if(!room.classList.contains('open'))return;room.classList.remove('open');room.setAttribute('aria-hidden','true');document.body.style.overflow='';
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+$$('.work a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openRoom(slugs.indexOf(a.parentNode.dataset.slug))})});
+$('#roomX').addEventListener('click',closeRoom);
+$('#roomPrev').addEventListener('click',function(){openRoom(+this.dataset.i)});$('#roomNext').addEventListener('click',function(){openRoom(+this.dataset.i)});
+addEventListener('keydown',function(e){if(e.key==='Escape'){closeRoom();setMenu(false)}
+  if(room.classList.contains('open')){if(e.key==='ArrowLeft')openRoom(+$('#roomPrev').dataset.i);if(e.key==='ArrowRight')openRoom(+$('#roomNext').dataset.i);
+    if(e.key==='Tab'){var f=$$('button,a',room),a=document.activeElement;if(e.shiftKey&&a===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus()}}}});
+function fromHash(){var i=slugs.indexOf(location.hash.slice(1));if(i>-1)openRoom(i,false)}
+addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+</body>
+</html>
